@@ -1,7 +1,4 @@
-let Game = {
-    torreta: [],
-    monster: [],
-}
+//Intervalo de cada cuanto tarda un enemigo en aparecer
 
 let timerId = setInterval(() => {
     const enemy = new Enemy(10, 9, 0, "right", Game)
@@ -9,16 +6,17 @@ let timerId = setInterval(() => {
     console.log(Game.monster)
 }, 3000);
 
+//Constructor enemigos
 function Enemy(hp, x, y, direction, Game) {
     this.pos = {
         x: x,
         y: y
     }
     this.hp = hp
-    this.direction = 'right'
+    this.direction = direction
     this.enemyId = setInterval(() => {
         this.movePath()
-    }, 200);
+    }, 200); //Velocidad de movimiento entre celdas
 
     Enemy.prototype.movePath = function () {
         let endPosition = document.querySelector(`.row${this.pos.x} .col${this.pos.y + 1}`)
@@ -27,9 +25,9 @@ function Enemy(hp, x, y, direction, Game) {
         if (this.direction === "right") {
 
             let nextCellright = document.querySelector(`.row${this.pos.x} .col${this.pos.y + 1}`);
-            let nextCelldown = document.querySelector(`.row${this.pos.x +1} .col${this.pos.y}`);
-            
-            
+            let nextCelldown = document.querySelector(`.row${this.pos.x + 1} .col${this.pos.y}`);
+
+
             if (nextCellright.classList.contains("path")) {
                 let enemy1 = document.querySelector(`.row${this.pos.x} .col${this.pos.y}`);
 
@@ -60,7 +58,7 @@ function Enemy(hp, x, y, direction, Game) {
 
         if (this.direction === "down") {
 
-            let nextCelldown = document.querySelector(`.row${this.pos.x +1} .col${this.pos.y}`);
+            let nextCelldown = document.querySelector(`.row${this.pos.x + 1} .col${this.pos.y}`);
             let nextCellleft = document.querySelector(`.row${this.pos.x} .col${this.pos.y - 1}`);
 
             if (nextCelldown.classList.contains("path")) {
@@ -75,87 +73,15 @@ function Enemy(hp, x, y, direction, Game) {
                 this.direction = 'right'
             }
         }
-        if (endPosition.classList.contains("end")){
+        if (endPosition.classList.contains("end")) {
             clearInterval(this.enemyId)
             Game.monster.shift()
-            
-            
+
+
         }
     }
-
-    
-
 }
 
-
-
-
-
-
-
-
-/*  var enemy1 = new Enemy(10, 9, 0, "right")
-    let anim = setInterval(() => {
-        enemy1.movePath()
-    }, 200); */
-
-
-
-
-
-cells.forEach((element) => {
-
-    element.onclick = function () {
-        if (!element.classList.contains("path")) {
-            if (money2 >= 10 && chosedTurret !== "") {
-
-                //console.log("work")
-                element.setAttribute("id", chosedTurret)
-                money2 = money2 - 10
-                money.innerHTML = money2
-                Game.torreta.push(element)
-                console.log(Game.torreta)
-                console.log(Game.cellsEnemy)
-
-            }
-        }
-    }
-});
-
-
-
-
-
-
-    function Turret(dmg) {
-        this.dmg = dmg
-        this.sprite = document.getElementById("torreta1")
-        this.pos = {
-            x: x,
-            y: y
-        }
-        Turret.prototype.range = function(){
-            let rangeRight =
-            let rangeLeft =
-            let rangeUp =
-            let rangeDown =
-
-        }
-    }
-
-    
-
-    
-Turret.prototype.attack = function () {
-        return this.dmg
-    }
-
-
-
-
-    if (enemy1.posX === enemy1.posY) {
-        enemy1.receiveDamage(torreta1.attack())
-    }
 
 
 
